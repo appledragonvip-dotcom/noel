@@ -1,0 +1,181 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05020A;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Code panel ---------- */
+#code {
+  position: fixed;
+  top: 4.2vh;
+  left: 2.6vw;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: clamp(10px, 0.85vw, 14px);
+  line-height: 1.75;
+  color: rgba(226, 220, 230, 0.82);
+  pointer-events: none;
+  z-index: 2;
+}
+.code-title {
+  font-size: 1.05em;
+  letter-spacing: 0.08em;
+  color: rgba(255, 236, 246, 0.92);
+}
+.code-rule {
+  width: 15em;
+  height: 1px;
+  margin: 0.55em 0 0.7em;
+  background: linear-gradient(90deg, rgba(244, 166, 200, 0.55), rgba(244, 166, 200, 0));
+}
+.code-line { white-space: pre; min-height: 1.75em; }
+.code-line .ln {
+  display: inline-block;
+  width: 2.2em;
+  color: rgba(200, 185, 205, 0.32);
+  text-align: right;
+  margin-right: 1.1em;
+}
+.code-line .tk-c { color: rgba(190, 175, 195, 0.5); font-style: italic; }
+.code-line .tk-k { color: rgba(244, 180, 210, 0.92); }
+.code-line .tk-s { color: rgba(255, 214, 234, 0.95); }
+.code-line .tk-f { color: rgba(240, 236, 244, 0.96); }
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background: rgba(255, 214, 234, 0.85);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Wish ---------- */
+#wish {
+  position: fixed;
+  top: 34vh;
+  right: 6vw;
+  width: 34vw;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+#wish-title {
+  font-family: "Great Vibes", "Pinyon Script", cursive;
+  font-weight: 400;
+  font-size: clamp(34px, 4.6vw, 96px);
+  line-height: 1.3;
+  padding: 0 0.25em;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 0 18px rgba(255, 214, 234, 0.35), 0 0 2px rgba(255, 255, 255, 0.6);
+  --p: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(var(--p) * 100%), transparent calc(var(--p) * 100% + 7%));
+          mask-image: linear-gradient(90deg, #000 0%, #000 calc(var(--p) * 100%), transparent calc(var(--p) * 100% + 7%));
+}
+#wish-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  width: 62%;
+  margin: 0.4em auto 0.9em;
+  opacity: 0;
+  color: #FFD6EA;
+  font-size: clamp(10px, 0.9vw, 16px);
+}
+#wish-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 214, 234, 0), rgba(255, 214, 234, 0.55));
+}
+#wish-divider span:last-child {
+  background: linear-gradient(90deg, rgba(255, 214, 234, 0.55), rgba(255, 214, 234, 0));
+}
+#wish-divider i { font-style: normal; text-shadow: 0 0 8px #F4A6C8; }
+#wish-to {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(16px, 1.55vw, 30px);
+  letter-spacing: 0.03em;
+  color: rgba(255, 250, 252, 0.95);
+  opacity: 0;
+}
+
+/* ---------- Tap prompt / replay ---------- */
+#tap {
+  position: fixed;
+  left: 50%;
+  top: 60vh;
+  transform: translateX(-50%);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(18px, 1.6vw, 28px);
+  letter-spacing: 0.12em;
+  color: #FFD6EA;
+  text-shadow: 0 0 12px rgba(244, 166, 200, 0.7);
+  animation: pulse 2.2s ease-in-out infinite;
+  z-index: 3;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+#tap.hidden { opacity: 0; animation: none; }
+@keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+body.idle { cursor: pointer; }
+
+#replay {
+  position: fixed;
+  right: 2.4vw;
+  bottom: 3.5vh;
+  padding: 0.55em 1.3em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(14px, 1vw, 18px);
+  letter-spacing: 0.08em;
+  color: #FFD6EA;
+  background: rgba(244, 166, 200, 0.08);
+  border: 1px solid rgba(244, 166, 200, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s, background 0.3s;
+  z-index: 4;
+}
+#replay.show { opacity: 1; pointer-events: auto; }
+#replay:hover { background: rgba(244, 166, 200, 0.2); }
+
+/* ---------- Portrait (phone) ---------- */
+body.portrait #code {
+  top: auto;
+  bottom: 1.8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(8px, 2.3vw, 11px);
+  line-height: 1.42;
+}
+body.portrait .code-line { min-height: 1.42em; }
+body.portrait .code-rule { width: 100%; margin: 0.35em 0 0.45em; }
+body.portrait #wish {
+  top: 4.4vh;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+body.portrait #wish-title { font-size: clamp(32px, 10.5vw, 60px); line-height: 1.18; }
+body.portrait #wish-to { font-size: clamp(14px, 4.1vw, 22px); }
+body.portrait #wish-divider { width: 44%; margin: 0.18em auto 0.42em; }
+body.portrait #tap { bottom: auto; top: 52vh; font-size: 18px; }
+body.portrait #replay { right: 3vw; left: auto; transform: none; bottom: auto; top: 1.4vh; font-size: 11.5px; padding: 0.32em 0.9em; }
